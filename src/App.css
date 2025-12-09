@@ -158,7 +158,7 @@ body {
 .login-overlay {
   position: absolute; top: 0; left: 0; right: 0; bottom: 0;
   background: rgba(255,255,255,0.95);
-  display: flex; align-items: center; justifyContent: center;
+  display: flex; align-items: center; justify-content: center;
   z-index: 100;
 }
 
@@ -214,4 +214,55 @@ body {
 .status-dot.online {
   background-color: #10b981; /* Active Green */
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+.message-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+  margin-left: 5px;
+}
+
+.avatar-img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #ddd;
+  margin-right: 6px;
+  border: 1px solid white;
+}
+
+/* --- New Emoji Picker Styles --- */
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.emoji-picker-container {
+  position: absolute;
+  bottom: 80px; /* Position above the input */
+  left: 20px;
+  z-index: 100;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.emoji-button {
+  background: transparent !important;
+  font-size: 1.5rem;
+  padding: 0 10px !important;
+  width: auto !important;
+  height: auto !important;
+  cursor: pointer;
+  filter: grayscale(100%);
+  transition: filter 0.2s;
+  border-radius: 0 !important;
+}
+
+.emoji-button:hover {
+  filter: grayscale(0%);
+  transform: scale(1.1) !important;
+}
+
+.send-button {
+  /* Ensuring the send button stays rounded */
+  border-radius: 50% !important; 
 }

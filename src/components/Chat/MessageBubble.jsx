@@ -1,7 +1,6 @@
 import React from 'react';
 
 const MessageBubble = ({ message, isMyMessage }) => {
-  // Special style for System messages (Joined/Left)
   if (message.senderId === "system") {
     return (
       <div className="message-container" style={{ alignSelf: 'center', maxWidth: '100%' }}>
@@ -14,7 +13,14 @@ const MessageBubble = ({ message, isMyMessage }) => {
 
   return (
     <div className={`message-container ${isMyMessage ? 'my-container' : 'bot-container'}`}>
-      {!isMyMessage && <div className="message-sender">{message.senderName}</div>}
+      
+      {/* Show Avatar + Name for received messages */}
+      {!isMyMessage && (
+        <div className="message-header">
+           <img src={message.avatar} alt="avatar" className="avatar-img" />
+           <span className="message-sender">{message.senderName}</span>
+        </div>
+      )}
       
       <div className={`message-bubble ${isMyMessage ? 'my-message' : 'bot-message'}`}>
         <div className="message-text">{message.text}</div>

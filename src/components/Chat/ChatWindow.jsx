@@ -1,9 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import MessageBubble from './MessageBubble';
 import ChatInput from './ChatInput';
-import { socket } from '../../socket'; // Import the client socket connection
+import { socket } from '../../socket';
 
-// Sound file URL
 const NOTIFICATION_SOUND = "https://assets.mixkit.co/active_storage/sfx/2354/2354-preview.mp3";
 
 const ChatWindow = ({ onRoomUpdate }) => { 
@@ -51,12 +50,17 @@ const ChatWindow = ({ onRoomUpdate }) => {
   };
 
   const handleSendMessage = (text) => {
+    // Generate a consistent avatar based on the username
+    // We use DiceBear API (completely free, no key needed)
+    const avatarUrl = `https://api.dicebear.com/9.x/adventurer/svg?seed=${username}`;
+
     const messageData = {
       id: Date.now(),
       room: room,
       text: text,
       senderId: socket.id,
       senderName: username,
+      avatar: avatarUrl, // Add Avatar to the message data
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
     socket.emit("send_message", messageData);
